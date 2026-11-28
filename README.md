@@ -177,6 +177,8 @@ when it is not.
   The key is kept offline and the signature is made after the release is
   published, so `SHA256SUMS.minisig` appears on the page a little after
   the other files. Lotus Desktop updates itself only once it is there.
+  For 12.5.10 it is on the release page: signature added by the owner
+  offline after publication.
 - **The Android app** is signed with the owner's Android key, offline,
   after publication. The signed APK is not in `SHA256SUMS` (it did not
   exist yet when that file was signed): check it with its own `.sha256`
