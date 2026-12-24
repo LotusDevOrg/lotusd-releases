@@ -7,7 +7,7 @@
 [![Latest release](https://status.givelotus.org/badge/release.svg)](https://github.com/LotusDevOrg/lotusd-releases/releases/latest)
 [![Uptime 90 days](https://status.givelotus.org/badge/uptime-90d.svg)](https://status.givelotus.org)
 
-Binaries of the Lotus software built by LotusDevOrg: the node `lotusd` and
+Binaries of the [Lotus](https://github.com/LotusDevOrg) software: the node `lotusd` and
 its tools, the GPU miner, Lotus Desktop and, from 12.5.10, the Lotus phone
 app for Android.
 
@@ -17,30 +17,17 @@ This repository holds releases only: the downloads, their checksums and
 the release notes. It has no source code. Live state of the network
 (nodes, mining, wallets, downloads): [status.givelotus.org](https://status.givelotus.org).
 
-> **Operators and miners: run 12.5.10 or later before 2026-12-21 20:50
-> UTC.** That is when the Napoleon network upgrade activates new consensus
-> rules on mainnet (median time past of the previous block at or after
-> 1797886200). The minimum was 12.5.8; it is now **12.5.10**, because
-> 12.5.10 adds rules that activate with Napoleon (a price for on-chain
-> data, a fee floor of 1 satoshi per byte, shorter merged-mining proofs,
-> the contract extensions, child chain records). 12.5.8 and 12.5.9 do not
-> follow the chain after the fork, and neither does any older version.
-> Until then 12.5.10 accepts the same blocks as 12.5.9, so you can upgrade
-> now: the data directory of 12.5.9 is used as it is. Coming from 12.5.8 or
-> older, the first start converts the block files into one database (a few
-> minutes, about 6.3 GB of free disk). Update Lotus Desktop and the phone
-> app too: their light node must know the new rules. A fleet that announces
-> `-upgradenotice=12.5.9,1797886200` changes it to
-> `-upgradenotice=12.5.10,1797886200`. The notes of each release say what
-> changes and what to do. Upgrade guide:
-> [lotusia.network/upgrades](https://lotusia.network/upgrades/).
+> **Operators and miners: 12.5.16 is the minimum version on mainnet.** Older
+> versions don't follow the current block rules. The latest release is the one
+> to install. The notes of each release say what changes and what to do.
+> Upgrade guide: [lotusia.network/upgrades](https://lotusia.network/upgrades/).
 
 > **Merged-mining pools, from Napoleon:** Litecoin pools that already
 > merge-mine Lotus with standard AuxPoW need no change. SHA-256d pools
 > (eCash, Bitcoin, Bitcoin Cash) name their chain in one place:
 > `createauxblock <address> xec|btc|bch`, or `-auxpowalgo=<chain>` on the
 > Lotus node. From Napoleon a merged-mining proof is in a short form (at
-> most 4,000 bytes, 32,000 for an anchor proof): a 12.5.10 node converts
+> most 4,000 bytes, 32,000 for an anchor proof): the node converts
 > what `submitauxblock` and `getauxblock` are given; software that builds
 > its own proofs must send the short form. Details:
 > [lotusia.network/napoleon](https://lotusia.network/napoleon/#pools).
@@ -76,13 +63,13 @@ its `X.Y` line and with `latest`.
 
 ## Install
 
-Replace `12.5.10` with the version you want. The release page lists every
+Replace `12.5.22.3` with the version you want. The release page lists every
 file with its size and checksum.
 
 ### Linux
 
 ```sh
-V=12.5.10
+V=12.5.22.3
 BASE=https://github.com/LotusDevOrg/lotusd-releases/releases/download/v$V
 curl -fsSLO $BASE/SHA256SUMS
 curl -fsSLO $BASE/lotus-binaries-$V-linux-x86_64.tar.gz
@@ -112,7 +99,7 @@ must give the value on that file's line in `SHA256SUMS`. Then unzip.
 ### Docker
 
 ```sh
-docker pull ghcr.io/lotusdevorg/lotusd:12.5.10
+docker pull ghcr.io/lotusdevorg/lotusd:12.5.22.3
 ```
 
 Pull a version, not only `latest`, so that an upgrade is something you
@@ -126,7 +113,7 @@ release page (not the `-unsigned` file), check it, and open it on the
 phone (Android asks you to allow installs from that source):
 
 ```sh
-V=12.5.10
+V=12.5.22.3
 BASE=https://github.com/LotusDevOrg/lotusd-releases/releases/download/v$V
 curl -fsSLO $BASE/lotus-mobile-$V-android.apk
 curl -fsSLO $BASE/lotus-mobile-$V-android.apk.sha256
